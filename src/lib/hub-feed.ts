@@ -70,5 +70,5 @@ export async function hubSummary() {
     ...meetings.map((m): Item => ({ id: `meeting:${m.id}`, level: "normal", title: `${m.committee} meets ${m.day}${clock(m.start)}`, text: m.title, to: `/admin/meetings/${m.id}` })),
   ];
   if (c.late) items.push({ id: "tasks-late", level: "normal", title: c.late === 1 ? "1 committee task is overdue" : `${c.late} committee tasks are overdue`, text: "", to: "/admin/tasks?tab=overdue", n: c.late });
-  return { stats: { deerfield: [{ label: "committee tasks", value: String(c.open) }, { label: "next committee meeting", value: c.next ?? "None set" }] }, items };
+  return { stats: { deerfield: [{ label: "committee tasks", value: String(c.open) }, { label: "next meeting", value: c.next ?? "None set" }] }, items };
 }
